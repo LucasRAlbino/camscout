@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Launcher so camscout runs from any directory.
+# Symlink onto your PATH, e.g.:
+#   ln -s /home/kali/IoT/camscout/camscout-cli ~/.local/bin/camscout
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+# Put the project on sys.path but keep the caller's cwd (so --snapshots ./x,
+# --json out.json etc. resolve relative to where you are).
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m camscout "$@"

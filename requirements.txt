@@ -1,0 +1,9 @@
+# camscout runs on the Python standard library alone.
+# The following are OPTIONAL and unlock extra capability:
+
+# SSH default-credential testing (banner-only without it)
+paramiko>=3.0
+
+# External tools (not pip) used by --open / --grab-frames:
+#   ffmpeg / ffplay   (apt install ffmpeg)
+#   vlc               (apt install vlc)
