@@ -86,6 +86,26 @@ python3 -m camscout 10.0.0.0/24 --cred admin:mypass --grab-frames --snapshots ./
 | `--no-discovery`   | skip SSDP/WS-Discovery broadcast |
 | `--json FILE`      | write full machine-readable results |
 
+## Termux / Android (scan-only)
+
+`camscout-lite` is a stripped-down mode for phones: it only scans and reports
+**which devices are vulnerable** (no auth / default creds / anonymous) and the
+login that worked. No snapshots, no stream players, no ffmpeg — use whatever
+viewer app you like afterwards.
+
+```bash
+pkg install git python
+git clone https://github.com/LucasRAlbino/camscout && cd camscout
+bash termux-install.sh
+
+camscout-lite                     # auto-detects your Wi-Fi /24
+camscout-lite 192.168.0.0/24      # explicit target
+camscout-lite --all               # also list non-vulnerable devices
+camscout-lite --json scan.json
+```
+
+SSH is banner-only unless `paramiko` is installed (`pkg install python-cryptography && pip install paramiko`).
+
 ## Output
 
 ```
@@ -107,6 +127,7 @@ Status tags: `NO-AUTH` / `DEFAULT-CREDS` / `ANON` (red-yellow, at risk),
 ```
 camscout/
   cli.py            orchestration + CLI
+  lite.py           scan-only mode (Termux)
   netscan.py        port scan, SSDP, ONVIF WS-Discovery
   creds.py          default / IoT-backdoor credential lists
   models.py         Finding / HostResult data model
